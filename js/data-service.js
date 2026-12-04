@@ -47,3 +47,42 @@ async function fetchData(filename) {
     throw error; // Re-throw so calling code can handle it
   }
 }
+
+/**
+ * Load all flights data.
+ * @returns {Promise<Array>}
+ */
+export async function loadFlights() {
+  return await fetchData('flights.json');
+}
+
+/**
+ * Load all airports data.
+ * @returns {Promise<Array>}
+ */
+export async function loadAirports() {
+  return await fetchData('airports.json');
+}
+
+/**
+ * Load all airlines data.
+ * @returns {Promise<Array>}
+ */
+export async function loadAirlines() {
+  return await fetchData('airlines.json');
+}
+
+/**
+ * Load all data at once (flights + airports + airlines).
+ * Demonstrates: Promise.all() for parallel fetching
+ * 
+ * @returns {Promise<{flights: Array, airports: Array, airlines: Array}>}
+ */
+export async function loadAllData() {
+  const [flights, airports, airlines] = await Promise.all([
+    loadFlights(),
+    loadAirports(),
+    loadAirlines()
+  ]);
+  return { flights, airports, airlines };
+}
