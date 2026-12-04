@@ -86,3 +86,52 @@ export async function loadAllData() {
   ]);
   return { flights, airports, airlines };
 }
+
+/**
+ * Search flights by origin & destination.
+ * Demonstrates: async/await, Array.filter(), optional chaining
+ * 
+ * @param {string} origin - Origin airport code
+ * @param {string} destination - Destination airport code
+ * @returns {Promise<Array>}
+ */
+export async function searchFlights(origin, destination) {
+  const flights = await loadFlights();
+  return flights.filter(flight =>
+    flight.origin === origin && flight.destination === destination
+  );
+}
+
+/**
+ * Get a single flight by ID.
+ * Demonstrates: Array.find()
+ * 
+ * @param {string} flightId
+ * @returns {Promise<Object|undefined>}
+ */
+export async function getFlightById(flightId) {
+  const flights = await loadFlights();
+  return flights.find(flight => flight.id === flightId);
+}
+
+/**
+ * Get airline details by airline ID.
+ * Demonstrates: Array.find()
+ * 
+ * @param {string} airlineId
+ * @returns {Promise<Object|undefined>}
+ */
+export async function getAirlineById(airlineId) {
+  const airlines = await loadAirlines();
+  return airlines.find(airline => airline.id === airlineId);
+}
+
+/**
+ * Get airport details by airport code.
+ * @param {string} code - Airport IATA code
+ * @returns {Promise<Object|undefined>}
+ */
+export async function getAirportByCode(code) {
+  const airports = await loadAirports();
+  return airports.find(airport => airport.code === code);
+}
